@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Reporte diario · ZONA CENTRO ITX</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f4f5f7;min-height:100vh;padding:16px}
+  .app{max-width:440px;margin:0 auto}
+  .topbar{text-align:center;padding:16px 0 20px}
+  .topbar h1{font-size:17px;font-weight:600;color:#1a1a2e}
+  .topbar p{font-size:12px;color:#888;margin-top:3px}
+  .card{background:#fff;border-radius:14px;padding:16px;margin-bottom:12px;border:1px solid #e8e8e8}
+  .card-header{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+  .card-icon{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+  .icon-blue{background:#E6F1FB}
+  .icon-amber{background:#FAEEDA}
+  .icon-red{background:#FCEBEB}
+  .icon-green{background:#EAF3DE}
+  .card-title{font-size:14px;font-weight:600;color:#1a1a2e;flex:1}
+  .badge{font-size:10px;padding:3px 8px;border-radius:20px;font-weight:600}
+  .b-blue{background:#E6F1FB;color:#0C447C}
+  .b-amber{background:#FAEEDA;color:#633806}
+  .b-red{background:#FCEBEB;color:#791F1F}
+  .b-green{background:#EAF3DE;color:#27500A}
+  label{display:block;font-size:12px;color:#666;margin-bottom:5px;font-weight:500}
+  select,input,textarea{width:100%;font-family:inherit;font-size:14px;padding:10px 12px;border:1px solid #e0e0e0;border-radius:10px;background:#fff;color:#1a1a2e;outline:none;-webkit-appearance:none}
+  select:focus,input:focus,textarea:focus{border-color:#185FA5}
+  textarea{resize:none;line-height:1.5}
+  .meta-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+  .field{margin-bottom:12px}
+  .field:last-child{margin-bottom:0}
+  .fast-box{width:100%;font-family:inherit;font-size:14px;padding:10px 12px;border:1px solid #e0e0e0;border-radius:10px;background:#fafafa;color:#1a1a2e;resize:none;line-height:1.5;outline:none}
+  .fast-box:focus{border-color:#185FA5;background:#fff}
+  .hint{font-size:11px;color:#aaa;margin-top:5px;line-height:1.4}
+  .parse-btn{width:100%;margin-top:8px;background:#185FA5;color:#fff;border:none;border-radius:10px;padding:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;letter-spacing:0.2px}
+  .parse-btn:active{opacity:.85}
+  .items-list{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+  .item-row{display:flex;align-items:center;gap:8px;background:#f8f9fa;border-radius:8px;padding:9px 10px;border:1px solid #eee}
+  .item-count{font-size:14px;font-weight:600;color:#1a1a2e;min-width:22px}
+  .item-type{font-size:10px;padding:2px 7px;border-radius:20px;font-weight:700;white-space:nowrap}
+  .tp{background:#E6F1FB;color:#0C447C}
+  .tc{background:#FCEBEB;color:#791F1F}
+  .item-loc{font-size:13px;color:#1a1a2e;flex:1}
+  .del-btn{background:none;border:none;color:#ccc;cursor:pointer;font-size:18px;padding:0 2px;line-height:1}
+  .del-btn:active{color:#e24b4a}
+  .radio-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .rpill{display:flex;align-items:center;gap:6px;font-size:13px;padding:8px 13px;border:1px solid #e0e0e0;border-radius:20px;cursor:pointer;color:#1a1a2e;background:#fff;transition:border-color .15s}
+  .rpill:has(input:checked){border-color:#185FA5;background:#E6F1FB}
+  .rpill input{width:auto;accent-color:#185FA5}
+  .estado-row{display:flex;gap:8px;margin-bottom:12px}
+  .ebtn{flex:1;padding:10px 6px;border:1px solid #e0e0e0;border-radius:10px;font-size:12px;text-align:center;cursor:pointer;background:#fff;color:#1a1a2e;font-family:inherit;font-weight:500;transition:all .15s}
+  .ebtn.ev{background:#EAF3DE;border-color:#639922;color:#27500A}
+  .ebtn.ea{background:#FAEEDA;border-color:#BA7517;color:#633806}
+  .ebtn.er{background:#FCEBEB;border-color:#A32D2D;color:#791F1F}
+  #inc-detail{display:none;margin-top:10px}
+  .submit-btn{width:100%;background:#185FA5;color:#fff;border:none;border-radius:12px;padding:15px;font-size:16px;font-weight:600;cursor:pointer;font-family:inherit;margin-top:4px}
+  .submit-btn:active{opacity:.85}
+  .footer{text-align:center;font-size:11px;color:#bbb;margin-top:10px;padding-bottom:20px}
+  .toast{display:none;position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1a1a2e;color:#fff;padding:12px 20px;border-radius:10px;font-size:13px;font-weight:500;z-index:999;white-space:nowrap}
+  .toast.ok{background:#3B6D11}
+  .toast.err{background:#A32D2D}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <div class="topbar">
+    <h1>📋 Reporte diario</h1>
+    <p>ZONA CENTRO ITX</p>
+  </div>
+
+  <!-- META -->
+  <div class="card">
+    <div class="meta-row">
+      <div>
+        <label>Técnico *</label>
+        <select id="sel-tec">
+          <option value="">Tu nombre</option>
+          <option>Dani</option>
+          <option>Fernando</option>
+          <option>Joaquin</option>
+          <option>Raúl</option>
+          <option>Constantin</option>
+          <option>Antonio</option>
+          <option>Maxi</option>
+          <option>Miguel</option>
+        </select>
+      </div>
+      <div>
+        <label>Fecha *</label>
+        <input type="date" id="inp-fecha">
+      </div>
+    </div>
+  </div>
+
+  <!-- TRABAJOS -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon icon-blue">🔧</div>
+      <span class="card-title">Trabajos realizados</span>
+      <span class="badge b-blue">P / C</span>
+    </div>
+    <textarea class="fast-box" id="inp-trabajos" rows="2" placeholder="Escribe como en el grupo:&#10;1p Zara Gran Vía, 4c Bershka Preciados"></textarea>
+    <p class="hint">p = preventivo · c = correctivo · separa con coma o en líneas distintas</p>
+    <button class="parse-btn" onclick="parsear()">Interpretar →</button>
+    <div class="items-list" id="lista-trabajos"></div>
+  </div>
+
+  <!-- PENDIENTES -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon icon-amber">⏳</div>
+      <span class="card-title">Tareas pendientes</span>
+      <span class="badge b-amber">Próxima visita</span>
+    </div>
+    <div class="field">
+      <textarea class="fast-box" id="inp-pendiente" rows="2" placeholder="Ej: revisar alarma Massimo Dutti 421, falta pieza Stradivarius Xanadú&#10;Si no hay nada, deja en blanco"></textarea>
+    </div>
+  </div>
+
+  <!-- INCIDENCIAS -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon icon-red">⚠️</div>
+      <span class="card-title">Incidencias o bloqueos</span>
+      <span class="badge b-red">Si los hay</span>
+    </div>
+    <div class="radio-row">
+      <label class="rpill"><input type="radio" name="inc" value="no" checked onchange="toggleInc(this)"> Sin incidencias</label>
+      <label class="rpill"><input type="radio" name="inc" value="si" onchange="toggleInc(this)"> Sí, hay algo</label>
+    </div>
+    <div id="inc-detail">
+      <textarea class="fast-box" id="inp-inc" rows="2" placeholder="¿Qué pasó? ¿Qué necesitas para resolverlo?"></textarea>
+    </div>
+  </div>
+
+  <!-- ESTADO GENERAL -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon icon-green">☀️</div>
+      <span class="card-title">Situación general del día</span>
+      <span class="badge b-green">Valoración</span>
+    </div>
+    <div class="estado-row">
+      <button class="ebtn" onclick="selEstado(this,'ev')">🟢 Sin problemas</button>
+      <button class="ebtn" onclick="selEstado(this,'ea')">🟡 Con dificultad</button>
+      <button class="ebtn" onclick="selEstado(this,'er')">🔴 Día complicado</button>
+    </div>
+    <div class="field">
+      <label>Observaciones libres (opcional)</label>
+      <textarea class="fast-box" id="inp-obs" rows="2" placeholder="Cualquier cosa relevante..."></textarea>
+    </div>
+  </div>
+
+  <button class="submit-btn" onclick="enviar()">Enviar reporte</button>
+  <div class="footer">🔒 Solo lo ve tu responsable</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const WEBHOOK = 'https://api.sheetmonkey.io/form/2xLmBkJcBHzSWL6n71xyHM';
+
+// Set today
+const fd = document.getElementById('inp-fecha');
+fd.value = new Date().toISOString().split('T')[0];
+
+let trabajos = [];
+let estadoSel = '';
+
+function parsear() {
+  const raw = document.getElementById('inp-trabajos').value.trim();
+  if (!raw) return;
+  const partes = raw.split(/,|\n/).map(s => s.trim()).filter(Boolean);
+  partes.forEach(p => {
+    const m = p.match(/^(\d+)\s*([pPcC])\b(.+)/);
+    if (m) {
+      trabajos.push({ count: parseInt(m[1]), tipo: m[2].toLowerCase(), loc: m[3].trim() });
+    } else {
+      const m2 = p.match(/([pPcC])\b(.+)/);
+      if (m2) trabajos.push({ count: 1, tipo: m2[1].toLowerCase(), loc: m2[2].trim() });
+      else trabajos.push({ count: 1, tipo: 'p', loc: p });
+    }
+  });
+  document.getElementById('inp-trabajos').value = '';
+  renderTrabajos();
+}
+
+function renderTrabajos() {
+  const list = document.getElementById('lista-trabajos');
+  list.innerHTML = '';
+  trabajos.forEach((t, i) => {
+    const d = document.createElement('div');
+    d.className = 'item-row';
+    d.innerHTML = `<span class="item-count">${t.count}×</span><span class="item-type ${t.tipo === 'p' ? 'tp' : 'tc'}">${t.tipo === 'p' ? 'Preventivo' : 'Correctivo'}</span><span class="item-loc">${t.loc}</span><button class="del-btn" onclick="borrar(${i})" aria-label="Borrar">×</button>`;
+    list.appendChild(d);
+  });
+}
+
+function borrar(i) {
+  trabajos.splice(i, 1);
+  renderTrabajos();
+}
+
+function toggleInc(el) {
+  document.getElementById('inc-detail').style.display = el.value === 'si' ? 'block' : 'none';
+}
+
+function selEstado(btn, cls) {
+  document.querySelectorAll('.ebtn').forEach(b => b.className = 'ebtn');
+  btn.classList.add(cls);
+  estadoSel = { ev: 'Sin problemas', ea: 'Con dificultad', er: 'Día complicado' }[cls] || '';
+}
+
+function showToast(msg, tipo) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast ' + tipo;
+  t.style.display = 'block';
+  setTimeout(() => t.style.display = 'none', 3500);
+}
+
+async function enviar() {
+  const tec = document.getElementById('sel-tec').value;
+  const fecha = document.getElementById('inp-fecha').value;
+  if (!tec) { showToast('Selecciona tu nombre', 'err'); return; }
+  if (trabajos.length === 0) { showToast('Añade al menos un trabajo', 'err'); return; }
+  if (!estadoSel) { showToast('Indica cómo fue el día', 'err'); return; }
+
+  const trabajosTexto = trabajos.map(t => `${t.count}x ${t.tipo === 'p' ? 'Preventivo' : 'Correctivo'}: ${t.loc}`).join(' | ');
+  const incVal = document.querySelector('input[name=inc]:checked').value;
+  const incTexto = incVal === 'si' ? (document.getElementById('inp-inc').value || 'Sí (sin detalle)') : 'Sin incidencias';
+
+  const payload = {
+    fecha,
+    tecnico: tec,
+    trabajos: trabajosTexto,
+    pendientes: document.getElementById('inp-pendiente').value || '—',
+    incidencias: incTexto,
+    estado: estadoSel,
+    observaciones: document.getElementById('inp-obs').value || '—'
+  };
+
+  const btn = document.querySelector('.submit-btn');
+  btn.disabled = true;
+  btn.textContent = 'Enviando...';
+
+  try {
+    await fetch(WEBHOOK, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    showToast('✅ Reporte enviado correctamente', 'ok');
+    // Reset
+    trabajos = [];
+    estadoSel = '';
+    renderTrabajos();
+    document.getElementById('inp-pendiente').value = '';
+    document.getElementById('inp-inc').value = '';
+    document.getElementById('inp-obs').value = '';
+    document.querySelector('input[name=inc][value=no]').checked = true;
+    document.getElementById('inc-detail').style.display = 'none';
+    document.querySelectorAll('.ebtn').forEach(b => b.className = 'ebtn');
+    document.getElementById('sel-tec').value = '';
+  } catch(err) {
+    showToast('Error al enviar. Revisa tu conexión.', 'err');
+  }
+
+  btn.disabled = false;
+  btn.textContent = 'Enviar reporte';
+}
+</script>
+</body>
+</html>
